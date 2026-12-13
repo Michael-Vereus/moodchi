@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110">
+  <defs>
+    <linearGradient id="bunnyG" x1="38" y1="18" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffdfe"/>
+      <stop offset="1" stop-color="#ffd9e9"/>
+    </linearGradient>
+    <linearGradient id="bunnyPink" x1="42" y1="28" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffc1dc"/>
+      <stop offset="1" stop-color="#ff8fbe"/>
+    </linearGradient>
+  </defs>
+  <path d="M42 88 C28 68 24 34 37 22 C49 11 56 39 55 65 Z" fill="url(#bunnyG)" stroke="#2a1b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 88 C92 68 96 34 83 22 C71 11 64 39 65 65 Z" fill="url(#bunnyG)" stroke="#2a1b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 76 C34 60 33 38 40 30 C47 23 50 45 49 63 Z" fill="url(#bunnyPink)" stroke="#d9608f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 76 C86 60 87 38 80 30 C73 23 70 45 71 63 Z" fill="url(#bunnyPink)" stroke="#d9608f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M36 27 C37 38 39 50 43 61" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M84 27 C83 38 81 50 77 61" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M20 91 Q60 68 100 91" fill="none" stroke="#2a1b5e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M20 91 Q60 68 100 91" fill="none" stroke="#ff9bcb" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="60" cy="78" r="5" fill="#fff4a8" stroke="#2a1b5e" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="woodG" x1="24" y1="14" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edc08a"/>
+      <stop offset="1" stop-color="#b8733d"/>
+    </linearGradient>
+    <radialGradient id="woodShine" cx="0.3" cy="0.2" r="0.7">
+      <stop stop-color="#ffffff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="url(#woodG)" stroke="#2a1b5e" stroke-width="4"/>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#8a542c" stroke-width="3" opacity=".45"/>
+  <g fill="none" stroke="#8a542c" stroke-width="2.5" stroke-linecap="round" opacity=".38">
+    <path d="M25 51 Q60 40 95 51"/>
+    <path d="M25 64 Q60 53 95 64"/>
+    <path d="M31 83 Q60 73 89 83"/>
+    <path d="M39 94 Q60 87 81 94"/>
+  </g>
+  <ellipse cx="43" cy="33" rx="17" ry="9" fill="url(#woodShine)" transform="rotate(-22 43 33)"/>
+  <path d="M60 22 C58 14 60 7 67 4 C69 12 67 18 62 22 Z" fill="#66c96e" stroke="#2a1b5e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 22 C55 15 47 13 43 17 C47 22 54 24 59 22 Z" fill="#83d986" stroke="#2a1b5e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 23 L60 12" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="47" cy="64" rx="4" ry="5.5" fill="#2a1b5e"/>
+  <ellipse cx="73" cy="64" rx="4" ry="5.5" fill="#2a1b5e"/>
+  <circle cx="48.5" cy="62" r="1.5" fill="#ffffff"/>
+  <circle cx="74.5" cy="62" r="1.5" fill="#ffffff"/>
+  <ellipse cx="39" cy="73" rx="6" ry="3" fill="#ff9bcb" opacity=".8"/>
+  <ellipse cx="81" cy="73" rx="6" ry="3" fill="#ff9bcb" opacity=".8"/>
+  <path d="M53 73 Q60 80 67 73" fill="none" stroke="#2a1b5e" stroke-width="3" stroke-linecap="round"/>
+</svg>

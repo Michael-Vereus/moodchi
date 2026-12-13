@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110">
+  <defs>
+    <linearGradient id="wingL" x1="10" y1="22" x2="84" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c9f7ff"/>
+      <stop offset=".5" stop-color="#ffd6ef"/>
+      <stop offset="1" stop-color="#d8ccff"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="170" y1="22" x2="96" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c9f7ff"/>
+      <stop offset=".5" stop-color="#ffd6ef"/>
+      <stop offset="1" stop-color="#d8ccff"/>
+    </linearGradient>
+  </defs>
+  <path d="M88 54 C68 12 28 6 14 26 C0 46 27 68 82 64 Z" fill="url(#wingL)" stroke="#2a1b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M92 54 C112 12 152 6 166 26 C180 46 153 68 98 64 Z" fill="url(#wingR)" stroke="#2a1b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M79 56 C63 40 48 27 31 25" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+  <path d="M79 58 C64 54 47 50 31 51" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M101 56 C117 40 132 27 149 25" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>
+  <path d="M101 58 C116 54 133 50 149 51" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M35 23 L37 29 L43 31 L37 33 L35 39 L33 33 L27 31 L33 29 Z" fill="#ffffff" opacity=".95"/>
+  <path d="M145 23 L147 29 L153 31 L147 33 L145 39 L143 33 L137 31 L143 29 Z" fill="#ffffff" opacity=".95"/>
+  <path d="M20 67 L21.5 71 L25 72.5 L21.5 74 L20 78 L18.5 74 L15 72.5 L18.5 71 Z" fill="#ffffff" opacity=".9"/>
+  <path d="M160 67 L161.5 71 L165 72.5 L161.5 74 L160 78 L158.5 74 L155 72.5 L158.5 71 Z" fill="#ffffff" opacity=".9"/>
+  <circle cx="90" cy="55" r="7" fill="#fff7ad" stroke="#2a1b5e" stroke-width="3"/>
+</svg>

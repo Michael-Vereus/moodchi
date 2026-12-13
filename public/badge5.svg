@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="diamondBg" x1="18" y1="14" x2="102" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4feff"/>
+      <stop offset=".5" stop-color="#c9f4ff"/>
+      <stop offset="1" stop-color="#86dff6"/>
+    </linearGradient>
+    <linearGradient id="gemG" x1="42" y1="24" x2="76" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#a9efff"/>
+      <stop offset="1" stop-color="#4ec5e9"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="url(#diamondBg)" stroke="#2a1b5e" stroke-width="4"/>
+  <circle cx="60" cy="60" r="43" fill="none" stroke="#4a9fbd" stroke-width="3" opacity=".35"/>
+  <path d="M60 17 L92 42 L60 102 L28 42 Z" fill="url(#gemG)" stroke="#2a1b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M28 42 L60 55 L92 42 L60 17 Z" fill="#ffffff" opacity=".38"/>
+  <g fill="none" stroke="#2a1b5e" stroke-width="2.3" stroke-linejoin="round" opacity=".45">
+    <path d="M28 42 L60 55 L92 42"/>
+    <path d="M60 17 L60 55"/>
+    <path d="M60 55 L60 102"/>
+  </g>
+  <path d="M35 45 L60 25 L85 45" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M23 28 L24.5 32 L28 33.5 L24.5 35 L23 39 L21.5 35 L18 33.5 L21.5 32 Z" fill="#ffffff" opacity=".95"/>
+  <path d="M98 31 L99.5 35 L103 36.5 L99.5 38 L98 42 L96.5 38 L93 36.5 L96.5 35 Z" fill="#ffffff" opacity=".95"/>
+  <path d="M20 77 L21.5 81 L25 82.5 L21.5 84 L20 88 L18.5 84 L15 82.5 L18.5 81 Z" fill="#ffffff" opacity=".9"/>
+  <path d="M101 76 L102.5 80 L106 81.5 L102.5 83 L101 87 L99.5 83 L96 81.5 L99.5 80 Z" fill="#ffffff" opacity=".9"/>
+  <ellipse cx="50" cy="65" rx="3.8" ry="5.2" fill="#2a1b5e"/>
+  <ellipse cx="70" cy="65" rx="3.8" ry="5.2" fill="#2a1b5e"/>
+  <circle cx="51.3" cy="63.2" r="1.4" fill="#ffffff"/>
+  <circle cx="71.3" cy="63.2" r="1.4" fill="#ffffff"/>
+  <ellipse cx="43" cy="74" rx="5" ry="2.5" fill="#ff9bcb" opacity=".8"/>
+  <ellipse cx="77" cy="74" rx="5" ry="2.5" fill="#ff9bcb" opacity=".8"/>
+  <path d="M55 74 Q60 80 65 74" fill="none" stroke="#2a1b5e" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

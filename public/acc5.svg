@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="petalG" x1="42" y1="12" x2="78" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff08a"/>
+      <stop offset="1" stop-color="#ffc928"/>
+    </linearGradient>
+    <linearGradient id="stemG" x1="54" y1="63" x2="66" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78ce66"/>
+      <stop offset="1" stop-color="#3d9e4a"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 66 C58 84 62 98 60 112" fill="none" stroke="#2a1b5e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M60 66 C58 84 62 98 60 112" fill="none" stroke="url(#stemG)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M59 92 C49 80 37 82 32 91 C39 101 51 101 60 95 Z" fill="#66c96e" stroke="#2a1b5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M61 99 C70 89 82 91 87 99 C80 108 69 108 61 102 Z" fill="#83d986" stroke="#2a1b5e" stroke-width="3.5" stroke-linejoin="round"/>
+  <g stroke="#b47a00" stroke-width="2.5">
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(30 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(60 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(90 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(120 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(150 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(180 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(210 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(240 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(270 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(300 60 45)"/>
+    <ellipse cx="60" cy="22" rx="8.5" ry="16" fill="url(#petalG)" transform="rotate(330 60 45)"/>
+  </g>
+  <circle cx="60" cy="45" r="21" fill="#8a5a2b" stroke="#2a1b5e" stroke-width="4"/>
+  <circle cx="60" cy="45" r="14.5" fill="#a96f36" opacity=".55"/>
+  <ellipse cx="53" cy="43" rx="3" ry="4" fill="#2a1b5e"/>
+  <ellipse cx="67" cy="43" rx="3" ry="4" fill="#2a1b5e"/>
+  <circle cx="54" cy="41.5" r="1.1" fill="#ffffff"/>
+  <circle cx="68" cy="41.5" r="1.1" fill="#ffffff"/>
+  <ellipse cx="47" cy="51" rx="3.5" ry="2" fill="#ff9bcb" opacity=".9"/>
+  <ellipse cx="73" cy="51" rx="3.5" ry="2" fill="#ff9bcb" opacity=".9"/>
+  <path d="M56 51 Q60 55 64 51" fill="none" stroke="#2a1b5e" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

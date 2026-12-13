@@ -1,0 +1,33 @@
+# Dependensi
+node_modules/
+
+# Build
+dist/
+.vite/
+.cache/
+
+# Rahasia dan environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Database lokal
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Log dan artefak
+*.log
+npm-debug.log*
+coverage/
+*.tgz
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
