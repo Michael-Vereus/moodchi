@@ -30,6 +30,7 @@ export function LandingPage({ onStart, onLogin }) {
       </section>
       <section className="bg-[#fff7e6] p-6 md:p-12 grid md:grid-cols-3 gap-6">
         {[
+          ["Daily Quiz","3 soal 100 poin.", "bg-sun"],
           ["Pet yang tumbuh", "Jaga streak dan dandani petmu.", "bg-mint"],
           ["Teman saling bantu", "Cairkan pet teman yang membeku.", "bg-aqua"],
         ].map(([a, b, c]) => (
