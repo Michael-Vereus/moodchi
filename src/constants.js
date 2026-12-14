@@ -57,5 +57,5 @@ export const wornList = worn => [...new Set(
 export const ACCESSORY_NAMES = ACCESSORIES.map(item => item.name);
 export const ACCESSORY_COLORS = ACCESSORIES.map(item => item.color);
 export const ACCESSORY_SLOTS = ACCESSORIES.map(item => item.slot);
-export const SOS_CONTACTS = [['Healing119 (Kemenkes)', '119 ext 8', '119'], ['Darurat medis', '119', '119'], ['Halo Kemenkes', '1500-567', '1500567']];
+export const SOS_CONTACTS = [['Darurat medis', '119', '119'], ['Halo Kemenkes', '1500-567', '1500567']];
 export const REMINDER_HOURS = [8, 10, 12, 15, 20];
