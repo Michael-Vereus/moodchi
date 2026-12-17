@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -20,6 +21,7 @@ async function freePort() {
 export async function startServer() {
   const dir = await mkdtemp(join(tmpdir(), 'moodchi-test-'));
   const dbPath = join(dir, 'moodchi.db');
+  execFileSync(process.execPath, [join(root, 'seed-quiz.js')], { cwd: root, env: { ...process.env, DB_PATH: dbPath }, stdio: 'pipe' });
   const port = await freePort();
   const child = spawn(process.execPath, ['server.js'], {
     cwd: root,

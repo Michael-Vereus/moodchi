@@ -1,3 +1,6 @@
+import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
+
 const Q = (topic, q, o, a, e) => ({ topic, q, o, a, e });
 
 export const QUIZ_TOPICS = [
@@ -138,27 +141,9 @@ export const QUIZ_BANK = [
 ];
 
 const DAY_MS = 864e5;
-
 export const dayIndex = date => Math.floor(Date.parse(date) / DAY_MS);
-
-function mulberry32(seed) {
-  let value = seed + 0x6D2B79F5;
-  return () => {
-    value = Math.imul(value ^ value >>> 15, value | 1);
-    value ^= value + Math.imul(value ^ value >>> 7, value | 61);
-    return ((value ^ value >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function shuffle(items, random) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
+function mulberry32(seed) { let value = seed + 0x6D2B79F5; return () => { value = Math.imul(value ^ value >>> 15, value | 1); value ^= value + Math.imul(value ^ value >>> 7, value | 61); return ((value ^ value >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(items, random) { const copy = [...items]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
 export function dailyQuiz(date) {
   const seed = dayIndex(date);
   const random = mulberry32(seed);
@@ -166,12 +151,38 @@ export function dailyQuiz(date) {
   const pool = shuffle(QUIZ_BANK.filter(question => question.topic === topic.id), random);
   const questions = pool.slice(0, 3).map(question => {
     const options = shuffle(question.o.map((text, index) => ({ text, index })), random);
-    return {
-      q: question.q,
-      o: options.map(option => option.text),
-      a: options.findIndex(option => option.index === question.a),
-      e: question.e,
-    };
+    return { q: question.q, o: options.map(option => option.text), a: options.findIndex(option => option.index === question.a), e: question.e };
   });
   return { t: topic.t, i: topic.i, s: questions };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+const DB_PATH = process.env.DB_PATH || 'moodchi.db';
+const db = new DatabaseSync(DB_PATH);
+db.exec(`create table if not exists quiz_topics(id text primary key,t text,i text);
+create table if not exists quiz_questions(id integer primary key,topic text,q text,o text,a int,e text);`);
+const seen = new Set();
+for (const q of QUIZ_BANK) {
+  if (!q.topic || !q.q || !Array.isArray(q.o) || q.o.length !== 3 || !Number.isInteger(q.a) || q.a < 0 || q.a >= q.o.length || !q.e) throw new Error('Soal tidak valid: ' + q.q);
+  if (seen.has(q.q)) throw new Error('Soal duplikat: ' + q.q);
+  seen.add(q.q);
+}
+for (const t of QUIZ_TOPICS) {
+  if (QUIZ_BANK.filter(q => q.topic === t.id).length < 3) throw new Error('Topik kurang soal: ' + t.id);
+}
+db.exec('begin');
+try {
+  db.exec('delete from quiz_questions; delete from quiz_topics;');
+  const it = db.prepare('insert into quiz_topics(id,t,i) values(?,?,?)');
+  for (const t of QUIZ_TOPICS) it.run(t.id, t.t, t.i);
+  const iq = db.prepare('insert into quiz_questions(topic,q,o,a,e) values(?,?,?,?,?)');
+  for (const q of QUIZ_BANK) iq.run(q.topic, q.q, JSON.stringify(q.o), q.a, q.e);
+  db.exec('commit');
+} catch (e) {
+  db.exec('rollback');
+  throw e;
+}
+db.close();
+console.log(`Quiz bank seeded: ${QUIZ_TOPICS.length} topik, ${QUIZ_BANK.length} soal -> ${DB_PATH}`);
 }

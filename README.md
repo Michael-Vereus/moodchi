@@ -111,7 +111,7 @@ Test menggunakan database sementara dan tidak mengubah `moodchi.db` lokal.
 │   ├── petArt.js        # SVG karakter pet
 │   └── main.jsx
 ├── tests/               # Unit, API, dan E2E test
-├── quizBank.js          # Bank soal daily quiz
+├── seed-quiz.js         # Bank soal + seeder quiz (idempotent)
 ├── seed.js              # Seeder akun demo
 ├── server.js            # Server Express dan API
 ├── .env.example         # Template environment variables
@@ -137,6 +137,8 @@ Karena aplikasi memakai SQLite, Railway **wajib memakai Volume** agar database t
    npm start
    ```
 
+   `npm start` otomatis menjalankan `node seed-quiz.js` dulu (idempotent) lalu start server, jadi bank quiz terisi di volume.
+
 5. Tambahkan **Volume** dengan mount path:
 
    ```text
@@ -153,8 +155,14 @@ Karena aplikasi memakai SQLite, Railway **wajib memakai Volume** agar database t
    DEMO_CODE=DEMO01
    ```
 
-7. Generate domain di **Settings → Networking**.
-8. Pastikan service hanya memakai **1 replica** karena SQLite dan volume tidak mendukung scaling horizontal.
+7. (Opsional) Seed akun demo sekali lewat Railway service shell:
+
+   ```bash
+   npm run seed
+   ```
+
+8. Generate domain di **Settings → Networking**.
+9. Pastikan service hanya memakai **1 replica** karena SQLite dan volume tidak mendukung scaling horizontal.
 
 Jangan mengatur `PORT` secara manual. Railway menyediakannya otomatis dan server membaca `process.env.PORT`.
 

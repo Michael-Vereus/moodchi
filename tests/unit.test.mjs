@@ -3,7 +3,7 @@ import test from 'node:test';
 import { ACCESSORY_NAMES, ACCESSORY_SLOTS, BADGE_NAMES, KINDS, MOODS, NAV_ITEMS, REMINDER_HOURS, SOS_CONTACTS, TIPS, wornList } from '../src/constants.js';
 import { formatCountdown, msUntilNextMidnight } from '../src/lib/time.js';
 import { initial, isValidEmail, n, today } from '../src/lib/utils.js';
-import { QUIZ_BANK, QUIZ_TOPICS, dailyQuiz } from '../quizBank.js';
+import { QUIZ_BANK, QUIZ_TOPICS, dailyQuiz } from '../seed-quiz.js';
 
 test('format angka memakai locale Indonesia', () => {
   assert.equal(n(0), '0');

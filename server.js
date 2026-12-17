@@ -1,18 +1,24 @@
 import express from 'express';import {DatabaseSync} from 'node:sqlite';import {scryptSync,randomBytes} from 'node:crypto';
-import {dailyQuiz} from './quizBank.js';import {ACCESSORIES,wornList} from './src/constants.js';
+import {ACCESSORIES,wornList} from './src/constants.js';
 const TODO_PTS=2,TODO_MAX=10,BADGES=[100,500,1500,3000,5000,10000],PRICE=[100,150,120,300,250,200,450,180];
 const DB_PATH=process.env.DB_PATH||'moodchi.db',PORT=Number(process.env.PORT)||3001;
 const db=new DatabaseSync(DB_PATH);
 db.exec(`create table if not exists users(id integer primary key,name text,email text unique,pass text,code text,token text,kind text,pet text,photo text,total int default 0,balance int default 0,streak int default 0,last text,quiz text,mood text,moodDate text,recover int,asked text,owned text default '',worn text default '');
 create table if not exists todos(id integer primary key,uid int,text text,done text,paid int default 0);
 create table if not exists friends(a int,b int,ok int default 0,unique(a,b));
-create table if not exists log(uid int,d text,note text,pts int);`);
+create table if not exists log(uid int,d text,note text,pts int);
+create table if not exists quiz_topics(id text primary key,t text,i text);
+create table if not exists quiz_questions(id integer primary key,topic text,q text,o text,a int,e text);`);
 const all=(s,...p)=>db.prepare(s).all(...p),one=(s,...p)=>db.prepare(s).get(...p),run=(s,...p)=>db.prepare(s).run(...p);
 const hash=(p,s=randomBytes(8).toString('hex'))=>s+':'+scryptSync(p,s,32).toString('hex');
 if(!all('pragma table_info(users)').some(c=>c.name==='photo'))db.exec('alter table users add column photo text');
 const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
 const state=(u,d)=>{if(u.recover!=null)return'mati';if(!u.last)return'sehat';const m=diff(d,u.last)-1;return m>=4?'mati':m>=2?'beku':m==1?'lemas':'sehat'};
 const give=(id,n,d,note)=>{run('update users set total=total+?,balance=balance+? where id=?',n,n,id);run('insert into log values(?,?,?,?)',id,d,note,n)};
+const DAY_MS=864e5,dayIndex=d=>Math.floor(Date.parse(d)/DAY_MS);
+function mulberry32(seed){let v=seed+0x6D2B79F5;return()=>{v=Math.imul(v^v>>>15,v|1);v^=v+Math.imul(v^v>>>7,v|61);return((v^v>>>14)>>>0)/4294967296}}
+function shuffle(items,rand){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function dailyQuiz(d){const topics=all('select * from quiz_topics order by rowid'),bank=all('select topic,q,o,a,e from quiz_questions order by id');if(!topics.length||!bank.length)throw'Bank quiz belum di-seed. Jalankan: npm run seed:quiz';const seed=dayIndex(d),rand=mulberry32(seed),topic=topics[((seed%topics.length)+topics.length)%topics.length];const pool=shuffle(bank.filter(q=>q.topic===topic.id).map(q=>({...q,o:JSON.parse(q.o)})),rand);const s=pool.slice(0,3).map(q=>{const options=shuffle(q.o.map((text,index)=>({text,index})),rand);return{q:q.q,o:options.map(x=>x.text),a:options.findIndex(x=>x.index===q.a),e:q.e}});return{t:topic.t,i:topic.i,s}}
 function view(id,d){const u=one('select * from users where id=?',id),st=state(u,d),z=dailyQuiz(d);
  const friends=all('select u.*,f.ok,f.a from friends f join users u on u.id=case when f.a=? then f.b else f.a end where f.a=? or f.b=?',id,id,id).map(f=>({id:f.id,name:f.name,ok:f.ok,incoming:!f.ok&&f.a!==id,kind:f.kind,pet:f.pet,state:state(f,d),asked:!!f.asked}));
  const done=u.quiz===d;
